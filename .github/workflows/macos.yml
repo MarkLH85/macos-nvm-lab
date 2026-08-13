@@ -1,0 +1,14 @@
+name: Interactive macOS Lab
+
+on:
+  workflow_dispatch:
+
+jobs:
+  macos:
+    runs-on: macos-26-intel
+
+    steps:
+      - name: Start interactive macOS terminal
+        uses: owenthereal/action-upterm@v1
+        with:
+          limit-access-to-actor: true
