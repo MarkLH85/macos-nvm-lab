@@ -10,5 +10,3 @@ jobs:
     steps:
       - name: Start interactive macOS terminal
         uses: owenthereal/action-upterm@v1
-        with:
-          limit-access-to-actor: true
