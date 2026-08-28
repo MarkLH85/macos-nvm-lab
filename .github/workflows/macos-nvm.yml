@@ -1,0 +1,69 @@
+name: MacOS NVM Lesson
+
+on:
+  workflow_dispatch:
+
+jobs:
+  nvm-lesson:
+    runs-on: macos-26
+
+    steps:
+      - name: Check macOS
+        run: |
+          sw_vers
+          uname -a
+
+      - name: Check existing Node
+        run: |
+          node -v || true
+
+      - name: Check Homebrew
+        run: |
+          brew --version
+
+      - name: Update Homebrew
+        run: |
+          brew update
+
+      - name: Install NVM
+        run: |
+          brew install nvm
+
+      - name: Configure NVM
+        run: |
+          mkdir -p "$HOME/.nvm"
+          export NVM_DIR="$HOME/.nvm"
+          source "$(brew --prefix nvm)/nvm.sh"
+
+          nvm --version
+
+      - name: Install Node 16.15.1
+        run: |
+          export NVM_DIR="$HOME/.nvm"
+          source "$(brew --prefix nvm)/nvm.sh"
+
+          nvm install 16.15.1
+          nvm use 16.15.1
+
+          echo "Node version:"
+          node -v
+
+          echo "NPM version:"
+          npm -v
+
+      - name: Verify NVM and Node
+        run: |
+          export NVM_DIR="$HOME/.nvm"
+          source "$(brew --prefix nvm)/nvm.sh"
+
+          echo "NVM:"
+          nvm --version
+
+          echo "Node:"
+          node -v
+
+          echo "NPM:"
+          npm -v
+
+          echo "Installed Node versions:"
+          nvm ls
